@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.4; ranksep=0.35;
+  node [fontname="Helvetica", fontsize=12, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=11];
+  mulai [shape=ellipse, label="Mulai"];
+  in [shape=parallelogram, label="Anggota memilih buku"];
+  d1 [shape=diamond, label="Dapat diakses?\n(e-book)"];
+  t1 [shape=parallelogram, label="Tolak: buku fisik harus dipinjam"];
+  p1 [shape=box, style="rounded,filled", label="Catat log akses\n(anggota + tanggal)"];
+  p2 [shape=box, style="rounded,filled", label="Buka file PDF"];
+  selesai [shape=ellipse, label="Selesai"];
+  mulai -> in -> d1;
+  d1 -> t1 [label="Tidak"]; d1 -> p1 [label="Ya"];
+  p1 -> p2 -> selesai; t1 -> selesai;
+}
