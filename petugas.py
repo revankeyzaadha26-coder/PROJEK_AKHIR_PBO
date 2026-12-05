@@ -14,6 +14,11 @@ class Petugas:
     def id_petugas(self) -> str:
         return self.__id_petugas
 
+    # ----- Login -----
+    def cek_login(self, id_petugas: str) -> bool:
+        """True bila ID yang dimasukkan sama dengan ID petugas ini."""
+        return isinstance(id_petugas, str) and id_petugas.strip() == self.__id_petugas
+
     # ----- Buku -----
     def kelola_buku(self, katalog, buku_baru):
         katalog.tambah(buku_baru)

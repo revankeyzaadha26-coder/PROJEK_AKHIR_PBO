@@ -5,20 +5,46 @@ Proyek Kelompok 5, mata kuliah Pemrograman Berorientasi Objek (ISP132), Universi
 
 ## Cara menjalankan
 ```
-python main.py                     # menjalankan program (menu Petugas / Anggota)
+python server.py                   # menjalankan UI (tampilan) di browser
+python main.py                     # menjalankan program versi konsol (menu Petugas / Anggota)
 python -m unittest discover -v     # menjalankan 20 unit test
 ```
 Diuji dengan Python 3.12. Tidak ada library tambahan.
+
+## Menjalankan UI lewat VS Code
+1. Pasang Python 3 (minimal 3.8) dan ekstensi **Python** dari Microsoft di VS Code.
+2. Buka folder proyek ini: **File → Open Folder…** lalu pilih folder proyek ini (folder yang berisi `main.py`, misalnya `PROJEK_AKHIR_PBO-main`).
+3. Pilih salah satu cara:
+   - Tekan **F5** (atau menu **Run and Debug**), pilih **"Jalankan UI (browser)"**, atau
+   - Tekan **Ctrl+Shift+B** (task "Jalankan UI (browser)"), atau
+   - Buka terminal VS Code (**Ctrl+`**) lalu ketik `python server.py`.
+4. Browser terbuka otomatis di `http://127.0.0.1:8000`. Jika tidak, salin alamat dari terminal.
+5. Hentikan server dengan **Ctrl+C** di terminal (atau tombol Stop di VS Code).
+
+Jika port 8000 sedang dipakai, program otomatis memakai port berikutnya (8001, 8002, …).
+
+### Isi UI
+- **Masuk sebagai Petugas** (pakai ID petugas `P001`): ringkasan, kelola buku (tambah buku fisik / e-book, ubah, hapus, cari, filter jenis),
+  kelola anggota (daftar, ubah, hapus), riwayat akses e-book, riwayat peminjaman.
+- **Masuk sebagai Anggota** (pakai ID anggota): katalog buku, pinjam & kembalikan buku fisik,
+  baca e-book, serta halaman "Pinjaman Saya".
+
+UI hanya lapisan tampilan. Semua aturan tetap dijalankan kelas yang sama dengan versi konsol
+(`Katalog`, `Petugas`, `Anggota`, `LayananPeminjaman`, dst.), jadi pesan sukses/gagal di UI
+sama persis dengan di konsol. Data disimpan di memori, sehingga kembali ke data awal setiap server dijalankan ulang.
 
 ## Struktur file
 | File | Fungsi |
 |---|---|
 | main.py | Titik masuk, menu interaktif Petugas dan Anggota |
+| server.py | Titik masuk UI: server lokal (pustaka bawaan Python) yang memakai kelas-kelas di bawah |
+| web/ | Tampilan UI: index.html, style.css, app.js |
+| .vscode/ | Konfigurasi Run (F5), task, dan unit test untuk VS Code |
 | buku.py | Buku (abstract), BukuFisik, EBook |
 | kontrak.py | Kontrak DapatDipinjam dan DapatDiakses |
 | katalog.py | Koleksi buku dan tampilan daftar per jenis |
 | anggota.py, daftar_anggota.py | Anggota dan koleksinya |
-| petugas.py | Tambah, ubah, hapus buku dan anggota |
+| petugas.py | Login petugas (`cek_login`), tambah, ubah, hapus buku dan anggota |
 | peminjaman.py | Catatan satu transaksi peminjaman |
 | layanan_peminjaman.py | Aturan pinjam dan kembali |
 | repositori.py | Abstraksi penyimpanan transaksi + implementasi memori |
@@ -28,4 +54,5 @@ Diuji dengan Python 3.12. Tidak ada library tambahan.
 
 ## Data awal untuk demo
 - ISBN `978-602-000-1` (buku fisik), `978-602-000-2` (e-book)
+- ID petugas `P001` (Budi)
 - ID anggota `F1E125002`, `F1E125010`

@@ -10,7 +10,7 @@ digraph G {
   Katalog [label="{Katalog|- daftar\l|+ tambah(buku)\l+ cari(isbn)\l+ hapus(isbn)\l+ tampilkan()\l+ tampilkan_log_akses()\l}"];
   DaftarAnggota [label="{DaftarAnggota|- daftar\l|+ tambah(anggota)\l+ cari(id)\l+ hapus(id)\l}"];
   Anggota [label="{Anggota|- id_anggota\l- nama\l|+ pinjam_buku(buku, layanan)\l+ kembalikan_buku(buku, layanan)\l+ akses_ebook(buku)\l}"];
-  Petugas [label="{Petugas|- id_petugas\l- nama\l|+ kelola/ubah/hapus_buku()\l+ kelola/ubah/hapus_anggota()\l}"];
+  Petugas [label="{Petugas|- id_petugas\l- nama\l|+ cek_login(id_petugas)\l+ kelola/ubah/hapus_buku()\l+ kelola/ubah/hapus_anggota()\l}"];
   {rank=same; Petugas}
   {rank=same; Katalog; DaftarAnggota}
   {rank=same; Buku; Anggota}

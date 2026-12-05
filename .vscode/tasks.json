@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Jalankan UI (browser)",
+      "type": "shell",
+      "command": "python server.py",
+      "osx": { "command": "python3 server.py" },
+      "linux": { "command": "python3 server.py" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Jalankan unit test",
+      "type": "shell",
+      "command": "python -m unittest discover -v",
+      "osx": { "command": "python3 -m unittest discover -v" },
+      "linux": { "command": "python3 -m unittest discover -v" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

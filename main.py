@@ -144,7 +144,11 @@ def main():
         pilihan = input("Pilih menu: ").strip()
 
         if pilihan == "1":
-            menu_petugas(petugas, katalog, daftar_anggota, layanan)
+            id_petugas = baca_teks("Masukkan ID petugas: ")
+            if not petugas.cek_login(id_petugas):
+                print("ID petugas tidak terdaftar.")
+            else:
+                menu_petugas(petugas, katalog, daftar_anggota, layanan)
         elif pilihan == "2":
             id_anggota = baca_teks("Masukkan ID anggota: ")
             anggota = daftar_anggota.cari(id_anggota)
