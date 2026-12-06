@@ -13,6 +13,14 @@ class DaftarAnggota:
                 return a
         return None
 
+    def cari_login(self, id_anggota: str, kata_sandi: str):
+        """Mengembalikan anggota yang ID dan password-nya cocok (tanpa membedakan
+        huruf besar/kecil), atau None bila tidak ada."""
+        for a in self.__daftar:
+            if a.cek_login(id_anggota, kata_sandi):
+                return a
+        return None
+
     def hapus(self, id_anggota: str):
         anggota = self.cari(id_anggota)
         if anggota is None:

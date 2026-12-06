@@ -96,12 +96,6 @@ input, select {
   border-radius: 10px; background: #fff; color: var(--tinta);
 }
 .baris-input { display: flex; gap: 8px; }
-.pilih-cepat { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.chip {
-  font: inherit; font-size: 12.5px; border: 1px dashed var(--garis); background: var(--kertas);
-  border-radius: 999px; padding: 4px 10px; cursor: pointer; color: var(--tinta-2);
-}
-.chip:hover { border-color: var(--amber); color: var(--amber); }
 
 /* ====== Kerangka aplikasi ====== */
 #layar-aplikasi { display: grid; grid-template-columns: 250px 1fr; min-height: 100%; }
@@ -140,6 +134,15 @@ input, select {
 .utama-isi { padding: 28px 36px 60px; min-width: 0; }
 .kepala-halaman { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .kepala-halaman h1 { font-size: 30px; }
+.tombol-kembali {
+  width: 38px; height: 38px; border-radius: 50%; margin: 0 0 12px; padding: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--kartu); border: 1px solid var(--garis); color: var(--hijau);
+  transition: background .15s, border-color .15s;
+}
+.tombol-kembali svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tombol-kembali:hover { background: var(--hijau-muda); border-color: var(--hijau); }
+.tombol-kembali:focus-visible { outline: 3px solid rgba(45, 106, 80, .35); outline-offset: 2px; }
 .aksi-kepala { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ====== Statistik ====== */

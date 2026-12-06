@@ -137,12 +137,14 @@ class Perpustakaan:
     def aksi(self, nama, d):
         g = lambda k: d.get(k, "") if isinstance(d.get(k, ""), str) else ""
         if nama == "login-petugas":
-            if not self.petugas.cek_login(g("id")):
-                raise ValueError("ID petugas tidak terdaftar.")
+            if not self.petugas.cek_login(g("id"), g("kata_sandi")):
+                raise ValueError("ID atau password petugas salah.")
             return {"petugas": {"id": self.petugas.id_petugas, "nama": self.petugas.nama}}, \
                 f"Selamat datang, Petugas {self.petugas.nama}."
         if nama == "login-anggota":
-            a = self.cari_anggota(g("id"))
+            a = self.daftar_anggota.cari_login(g("id"), g("kata_sandi"))
+            if a is None:
+                raise ValueError("ID atau password anggota salah.")
             return {"anggota": {"id": a.id_anggota, "nama": a.nama}}, f"Selamat datang, {a.nama}."
         # --- Petugas: buku ---
         if nama == "tambah-buku":

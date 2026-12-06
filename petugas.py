@@ -1,10 +1,11 @@
-from validasi import wajib_isi
+from validasi import wajib_isi, KATA_SANDI_DEFAULT
 
 
 class Petugas:
-    def __init__(self, nama: str, id_petugas: str):
+    def __init__(self, nama: str, id_petugas: str, kata_sandi: str = KATA_SANDI_DEFAULT):
         self.__nama = wajib_isi(nama, "Nama petugas")
         self.__id_petugas = wajib_isi(id_petugas, "ID petugas")
+        self.__kata_sandi = wajib_isi(kata_sandi, "Password")
 
     @property
     def nama(self) -> str:
@@ -15,9 +16,13 @@ class Petugas:
         return self.__id_petugas
 
     # ----- Login -----
-    def cek_login(self, id_petugas: str) -> bool:
-        """True bila ID yang dimasukkan sama dengan ID petugas ini."""
-        return isinstance(id_petugas, str) and id_petugas.strip() == self.__id_petugas
+    def cek_login(self, id_petugas: str, kata_sandi: str) -> bool:
+        """True bila ID dan password yang dimasukkan cocok dengan petugas ini.
+        Password disimpan private (tanpa getter), jadi hanya bisa dicek lewat method ini.
+        Huruf besar/kecil tidak dibedakan, jadi "P001", "p001", "PBOS3", "PbOs3" tetap diterima."""
+        return (isinstance(id_petugas, str) and isinstance(kata_sandi, str)
+                and id_petugas.strip().casefold() == self.__id_petugas.casefold()
+                and kata_sandi.strip().casefold() == self.__kata_sandi.casefold())
 
     # ----- Buku -----
     def kelola_buku(self, katalog, buku_baru):

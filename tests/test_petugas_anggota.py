@@ -37,5 +37,35 @@ class TestPetugasAnggota(unittest.TestCase):
             diam(self.a.akses_ebook, self.buku)
 
 
+class TestLogin(unittest.TestCase):
+    def test_T21_login_petugas_benar(self):
+        self.assertTrue(Petugas("Budi", "P001").cek_login("P001", "pbos3"))
+
+    def test_T22_login_petugas_password_salah_ditolak(self):
+        p = Petugas("Budi", "P001")
+        self.assertFalse(p.cek_login("P001", "salah"))
+        self.assertFalse(p.cek_login("P999", "pbos3"))
+
+    def test_T23_login_anggota_benar_dan_salah(self):
+        a = Anggota("Afza", "F1")
+        self.assertTrue(a.cek_login("F1", "pbos3"))
+        self.assertFalse(a.cek_login("F1", ""))
+        self.assertFalse(a.cek_login("F2", "pbos3"))
+
+    def test_T25_login_tidak_membedakan_huruf_besar_kecil(self):
+        p = Petugas("Budi", "P001")
+        self.assertTrue(p.cek_login("p001", "PBOS3"))
+        self.assertTrue(p.cek_login("P001", "PbOs3"))
+        daftar = DaftarAnggota()
+        daftar.tambah(Anggota("Afza", "F1E125002"))
+        self.assertEqual(daftar.cari_login("f1e125002", "Pbos3").nama, "Afza")
+        self.assertIsNone(daftar.cari_login("f1e125002", "pbos"))
+
+    def test_T24_password_private_tidak_bisa_dibaca(self):
+        a = Anggota("Afza", "F1")
+        self.assertFalse(hasattr(a, "kata_sandi"))
+        self.assertFalse(hasattr(a, "__kata_sandi"))
+
+
 if __name__ == "__main__":
     unittest.main()

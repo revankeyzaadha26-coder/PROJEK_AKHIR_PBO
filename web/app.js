@@ -11,6 +11,7 @@ const app = {
   keadaan: { buku: [], anggota: [], riwayat: [], petugas: {} },
   sesi: null,            // { peran: "petugas" } atau { peran: "anggota", id, nama }
   halaman: null,
+  jejak: [],             // halaman-halaman sebelumnya, untuk tombol Kembali
   cari: "",
   filterJenis: "semua",
 };
@@ -391,7 +392,6 @@ const aksiTombol = {
       { nama: "id", label: "ID anggota", placeholder: "contoh: F1E125020" },
       { nama: "nama", label: "Nama" },
     ],
-    sukses: tampilPilihCepat,
   }),
   "ubah-anggota": ({ id }) => {
     const a = app.keadaan.anggota.find((x) => x.id === id);
@@ -448,6 +448,10 @@ function render() {
       ${esc(v.label)}${v.lencana ? `<span class="lencana">${v.lencana()}</span>` : ""}
     </button>`).join("");
 
+  const sebelumnya = app.jejak.length ? hal[app.jejak[app.jejak.length - 1]] : null;
+  const tujuan = sebelumnya ? `Kembali ke ${sebelumnya.label}` : "Kembali ke halaman masuk";
+  $("#btn-kembali").title = tujuan;                     // muncul saat kursor diarahkan ke ikon
+  $("#btn-kembali").setAttribute("aria-label", tujuan); // dibacakan pembaca layar
   $("#eyebrow-halaman").textContent = typeof h.eyebrow === "function" ? h.eyebrow() : h.eyebrow;
   $("#judul-halaman").textContent = h.judul();
   $("#aksi-kepala").innerHTML = h.aksi();
@@ -460,6 +464,8 @@ function render() {
 }
 
 function pindahHalaman(k) {
+  if (k === app.halaman) return;
+  app.jejak.push(app.halaman);
   app.halaman = k; app.cari = ""; app.filterJenis = "semua";
   render();
   window.scrollTo(0, 0);
@@ -468,6 +474,7 @@ function pindahHalaman(k) {
 function masuk(sesi) {
   app.sesi = sesi;
   app.halaman = sesi.peran === "petugas" ? "ringkasan" : "katalog";
+  app.jejak = [];
   app.cari = ""; app.filterJenis = "semua";
   const nama = sesi.peran === "petugas" ? app.keadaan.petugas.nama : sesi.nama;
   $("#nama-pengguna").textContent = nama;
@@ -478,34 +485,37 @@ function masuk(sesi) {
   render();
 }
 
+// Tombol Kembali: ke halaman sebelumnya; bila tidak ada lagi, kembali ke halaman masuk.
+function kembali() {
+  if (!$("#modal").hidden) return tutupModal();
+  if (app.jejak.length === 0) return keluar();
+  app.halaman = app.jejak.pop();
+  app.cari = ""; app.filterJenis = "semua";
+  render();
+  window.scrollTo(0, 0);
+}
+
 async function keluar() {
+  app.jejak = [];
   app.sesi = null;
   await ambilKeadaan();
-  tampilPilihCepat();
   $("#input-id-anggota").value = "";
   $("#input-id-petugas").value = "";
+  $("#input-sandi-anggota").value = "";
+  $("#input-sandi-petugas").value = "";
   $("#layar-aplikasi").hidden = true;
   $("#layar-masuk").hidden = false;
 }
 
-function tampilPilihCepat() {
-  $("#info-petugas").textContent = `ID petugas untuk demo: ${app.keadaan.petugas.id} (${app.keadaan.petugas.nama})`;
-  const a = app.keadaan.anggota;
-  $("#pilih-cepat").innerHTML = a.length
-    ? `<span class="kecil" style="width:100%">Anggota terdaftar (klik untuk mengisi):</span>` +
-      a.map((x) => `<button class="chip" type="button" data-id-cepat="${esc(x.id)}">${esc(x.id)} · ${esc(x.nama.split(" ")[0])}</button>`).join("")
-    : "";
-}
 
 // =====================================================================
 //  EVENT
 // =====================================================================
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-ke],[data-aksi],[data-tutup],[data-id-cepat]");
+  const t = e.target.closest("[data-ke],[data-aksi],[data-tutup]");
   if (!t) return;
   if (t.dataset.ke) return pindahHalaman(t.dataset.ke);
   if (t.hasAttribute("data-tutup")) return tutupModal();
-  if (t.dataset.idCepat) { $("#input-id-anggota").value = t.dataset.idCepat; $("#input-id-anggota").focus(); return; }
   if (t.dataset.aksi && aksiTombol[t.dataset.aksi]) aksiTombol[t.dataset.aksi](t.dataset);
 });
 
@@ -522,22 +532,26 @@ $("#modal-tutup").addEventListener("click", tutupModal);
 $("#form-masuk-petugas").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("#input-id-petugas").value.trim();
-  if (!id) return toast("Input tidak boleh kosong.", true);
-  const h = await kirim("login-petugas", { id });
+  const kata_sandi = $("#input-sandi-petugas").value;
+  if (!id || !kata_sandi) return toast("ID dan password tidak boleh kosong.", true);
+  const h = await kirim("login-petugas", { id, kata_sandi });
+  $("#input-sandi-petugas").value = "";
   if (!h.ok) return toast(h.galat, true);
   masuk({ peran: "petugas" });
 });
 $("#btn-keluar").addEventListener("click", keluar);
+$("#btn-kembali").addEventListener("click", kembali);
 $("#form-masuk-anggota").addEventListener("submit", async (e) => {
   e.preventDefault();
   const id = $("#input-id-anggota").value.trim();
-  if (!id) return toast("Input tidak boleh kosong.", true);
-  const h = await kirim("login-anggota", { id });
+  const kata_sandi = $("#input-sandi-anggota").value;
+  if (!id || !kata_sandi) return toast("ID dan password tidak boleh kosong.", true);
+  const h = await kirim("login-anggota", { id, kata_sandi });
+  $("#input-sandi-anggota").value = "";
   if (!h.ok) return toast(h.galat, true);
   masuk({ peran: "anggota", id: h.anggota.id, nama: h.anggota.nama });
 });
 
 (async function mulai() {
   await ambilKeadaan();
-  tampilPilihCepat();
 })();

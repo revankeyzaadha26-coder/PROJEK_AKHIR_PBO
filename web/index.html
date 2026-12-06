@@ -27,13 +27,16 @@
           <h2>Petugas</h2>
           <p>Tambah, ubah, hapus buku dan anggota, serta pantau riwayat peminjaman dan akses e-book.</p>
           <form id="form-masuk-petugas" autocomplete="off">
-            <label for="input-id-petugas">ID petugas</label>
-            <div class="baris-input">
-              <input id="input-id-petugas" placeholder="contoh: P001" required>
-              <button class="tombol utama" type="submit">Masuk</button>
+            <div class="form-baris">
+              <label for="input-id-petugas">ID petugas</label>
+              <input id="input-id-petugas" placeholder="Masukkan ID" required>
             </div>
+            <div class="form-baris">
+              <label for="input-sandi-petugas">Password</label>
+              <input id="input-sandi-petugas" type="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="tombol utama lebar" type="submit">Masuk</button>
           </form>
-          <p class="kecil" id="info-petugas">ID petugas untuk demo: –</p>
         </article>
 
         <article class="kartu-peran">
@@ -41,13 +44,16 @@
           <h2>Anggota</h2>
           <p>Lihat katalog, pinjam dan kembalikan buku fisik, serta baca e-book.</p>
           <form id="form-masuk-anggota" autocomplete="off">
-            <label for="input-id-anggota">ID anggota</label>
-            <div class="baris-input">
-              <input id="input-id-anggota" placeholder="contoh: F1E125002" required>
-              <button class="tombol utama" type="submit">Masuk</button>
+            <div class="form-baris">
+              <label for="input-id-anggota">ID anggota</label>
+              <input id="input-id-anggota" placeholder="Masukkan ID" required>
             </div>
+            <div class="form-baris">
+              <label for="input-sandi-anggota">Password</label>
+              <input id="input-sandi-anggota" type="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="tombol utama lebar" type="submit">Masuk</button>
           </form>
-          <div class="pilih-cepat" id="pilih-cepat"></div>
         </article>
       </div>
     </div>
@@ -79,6 +85,9 @@
     <main class="utama-isi">
       <header class="kepala-halaman">
         <div>
+          <button class="tombol-kembali" id="btn-kembali" type="button" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
           <p class="eyebrow" id="eyebrow-halaman">–</p>
           <h1 id="judul-halaman">–</h1>
         </div>

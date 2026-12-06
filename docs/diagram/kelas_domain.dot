@@ -8,9 +8,9 @@ digraph G {
   BukuFisik [label="{BukuFisik|- status\l|+ tersedia()\l+ pinjam()\l+ kembalikan()\l}"];
   EBook [label="{EBook|- file_pdf\l- log_akses\l|+ tersedia()\l+ akses(anggota, tanggal)\l}"];
   Katalog [label="{Katalog|- daftar\l|+ tambah(buku)\l+ cari(isbn)\l+ hapus(isbn)\l+ tampilkan()\l+ tampilkan_log_akses()\l}"];
-  DaftarAnggota [label="{DaftarAnggota|- daftar\l|+ tambah(anggota)\l+ cari(id)\l+ hapus(id)\l}"];
-  Anggota [label="{Anggota|- id_anggota\l- nama\l|+ pinjam_buku(buku, layanan)\l+ kembalikan_buku(buku, layanan)\l+ akses_ebook(buku)\l}"];
-  Petugas [label="{Petugas|- id_petugas\l- nama\l|+ cek_login(id_petugas)\l+ kelola/ubah/hapus_buku()\l+ kelola/ubah/hapus_anggota()\l}"];
+  DaftarAnggota [label="{DaftarAnggota|- daftar\l|+ tambah(anggota)\l+ cari(id)\l+ cari_login(id, kata_sandi)\l+ hapus(id)\l}"];
+  Anggota [label="{Anggota|- id_anggota\l- nama\l- kata_sandi\l|+ cek_login(id_anggota, kata_sandi)\l+ pinjam_buku(buku, layanan)\l+ kembalikan_buku(buku, layanan)\l+ akses_ebook(buku)\l}"];
+  Petugas [label="{Petugas|- id_petugas\l- nama\l- kata_sandi\l|+ cek_login(id_petugas, kata_sandi)\l+ kelola/ubah/hapus_buku()\l+ kelola/ubah/hapus_anggota()\l}"];
   {rank=same; Petugas}
   {rank=same; Katalog; DaftarAnggota}
   {rank=same; Buku; Anggota}

@@ -1,12 +1,13 @@
-from validasi import wajib_isi
+from validasi import wajib_isi, KATA_SANDI_DEFAULT
 from kontrak import DapatDiakses
 from utilitas import format_tanggal
 
 
 class Anggota:
-    def __init__(self, nama: str, id_anggota: str):
+    def __init__(self, nama: str, id_anggota: str, kata_sandi: str = KATA_SANDI_DEFAULT):
         self.__nama = wajib_isi(nama, "Nama")
         self.__id_anggota = wajib_isi(id_anggota, "ID anggota")
+        self.__kata_sandi = wajib_isi(kata_sandi, "Password")
 
     @property
     def nama(self) -> str:
@@ -19,6 +20,14 @@ class Anggota:
     @property
     def id_anggota(self) -> str:
         return self.__id_anggota
+
+    def cek_login(self, id_anggota: str, kata_sandi: str) -> bool:
+        """True bila ID dan password yang dimasukkan cocok dengan anggota ini.
+        Password disimpan private (tanpa getter), jadi hanya bisa dicek lewat method ini.
+        Huruf besar/kecil tidak dibedakan, jadi "P001", "p001", "PBOS3", "PbOs3" tetap diterima."""
+        return (isinstance(id_anggota, str) and isinstance(kata_sandi, str)
+                and id_anggota.strip().casefold() == self.__id_anggota.casefold()
+                and kata_sandi.strip().casefold() == self.__kata_sandi.casefold())
 
     def pinjam_buku(self, buku, layanan):
         transaksi = layanan.pinjam(self, buku)

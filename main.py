@@ -16,6 +16,15 @@ def baca_teks(prompt: str, boleh_kosong: bool = False) -> str:
         print("Input tidak boleh kosong.")
 
 
+def baca_sandi(prompt: str = "Masukkan password: ") -> str:
+    """Membaca password tanpa menampilkannya di layar (bila terminal mendukung)."""
+    try:
+        import getpass
+        return getpass.getpass(prompt)
+    except Exception:
+        return input(prompt)
+
+
 def data_awal(katalog, daftar_anggota):
     katalog.tambah(BukuFisik("Pemrograman Berorientasi Objek", "Tim Dosen", "978-602-000-1"))
     katalog.tambah(EBook("Analisis dan Desain Sistem", "Pariyadi", "978-602-000-2", "analisis_desain.pdf"))
@@ -145,15 +154,17 @@ def main():
 
         if pilihan == "1":
             id_petugas = baca_teks("Masukkan ID petugas: ")
-            if not petugas.cek_login(id_petugas):
-                print("ID petugas tidak terdaftar.")
+            kata_sandi = baca_sandi()
+            if not petugas.cek_login(id_petugas, kata_sandi):
+                print("ID atau password petugas salah.")
             else:
                 menu_petugas(petugas, katalog, daftar_anggota, layanan)
         elif pilihan == "2":
             id_anggota = baca_teks("Masukkan ID anggota: ")
-            anggota = daftar_anggota.cari(id_anggota)
+            kata_sandi = baca_sandi()
+            anggota = daftar_anggota.cari_login(id_anggota, kata_sandi)
             if anggota is None:
-                print("ID anggota tidak terdaftar.")
+                print("ID atau password anggota salah.")
             else:
                 menu_anggota(anggota, katalog, layanan)
         elif pilihan == "0":

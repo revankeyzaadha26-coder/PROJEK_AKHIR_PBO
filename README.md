@@ -7,7 +7,7 @@ Proyek Kelompok 5, mata kuliah Pemrograman Berorientasi Objek (ISP132), Universi
 ```
 python server.py                   # menjalankan UI (tampilan) di browser
 python main.py                     # menjalankan program versi konsol (menu Petugas / Anggota)
-python -m unittest discover -v     # menjalankan 20 unit test
+python -m unittest discover -v     # menjalankan 25 unit test
 ```
 Diuji dengan Python 3.12. Tidak ada library tambahan.
 
@@ -24,9 +24,9 @@ Diuji dengan Python 3.12. Tidak ada library tambahan.
 Jika port 8000 sedang dipakai, program otomatis memakai port berikutnya (8001, 8002, …).
 
 ### Isi UI
-- **Masuk sebagai Petugas** (pakai ID petugas `P001`): ringkasan, kelola buku (tambah buku fisik / e-book, ubah, hapus, cari, filter jenis),
+- **Masuk sebagai Petugas** (pakai ID petugas `P001` dan password `pbos3`): ringkasan, kelola buku (tambah buku fisik / e-book, ubah, hapus, cari, filter jenis),
   kelola anggota (daftar, ubah, hapus), riwayat akses e-book, riwayat peminjaman.
-- **Masuk sebagai Anggota** (pakai ID anggota): katalog buku, pinjam & kembalikan buku fisik,
+- **Masuk sebagai Anggota** (pakai ID anggota dan password `pbos3`): katalog buku, pinjam & kembalikan buku fisik,
   baca e-book, serta halaman "Pinjaman Saya".
 
 UI hanya lapisan tampilan. Semua aturan tetap dijalankan kelas yang sama dengan versi konsol
@@ -43,12 +43,12 @@ sama persis dengan di konsol. Data disimpan di memori, sehingga kembali ke data 
 | buku.py | Buku (abstract), BukuFisik, EBook |
 | kontrak.py | Kontrak DapatDipinjam dan DapatDiakses |
 | katalog.py | Koleksi buku dan tampilan daftar per jenis |
-| anggota.py, daftar_anggota.py | Anggota dan koleksinya |
-| petugas.py | Login petugas (`cek_login`), tambah, ubah, hapus buku dan anggota |
+| anggota.py, daftar_anggota.py | Anggota (login `cek_login` dengan ID + password) dan koleksinya |
+| petugas.py | Login petugas (`cek_login` dengan ID + password), tambah, ubah, hapus buku dan anggota |
 | peminjaman.py | Catatan satu transaksi peminjaman |
 | layanan_peminjaman.py | Aturan pinjam dan kembali |
 | repositori.py | Abstraksi penyimpanan transaksi + implementasi memori |
-| validasi.py, utilitas.py | Validasi input dan format tanggal |
+| validasi.py, utilitas.py | Validasi input, password bawaan (`KATA_SANDI_DEFAULT`), dan format tanggal |
 | tests/ | Unit test |
 | docs/diagram/ | Class diagram dan flowchart (.dot dan .png) |
 
@@ -56,3 +56,6 @@ sama persis dengan di konsol. Data disimpan di memori, sehingga kembali ke data 
 - ISBN `978-602-000-1` (buku fisik), `978-602-000-2` (e-book)
 - ID petugas `P001` (Budi)
 - ID anggota `F1E125002`, `F1E125010`
+- Password untuk semua petugas dan anggota: `pbos3`
+- ID dan password tidak membedakan huruf besar/kecil (`p001` / `PBOS3` juga bisa)
+  (anggota baru yang didaftarkan petugas juga memakai password ini)
