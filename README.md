@@ -1,4 +1,4 @@
-## Sistem Peminjaman Buku Perpustakaan
+### Sistem Peminjaman Buku Perpustakaan
 
 Program konsol berbasis Python (OOP) untuk mengelola buku fisik, e-book, anggota, dan peminjaman.
 Proyek Kelompok 5, mata kuliah Pemrograman Berorientasi Objek (ISP132), Universitas Jambi.
