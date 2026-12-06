@@ -23,7 +23,7 @@ Diuji dengan Python 3.12. Tidak ada library tambahan.
 
 Jika port 8000 sedang dipakai, program otomatis memakai port berikutnya (8001, 8002, …).
 
-### Isi UI
+## Isi UI
 - **Masuk sebagai Petugas** (pakai ID petugas `P001` dan password `pbos3`): ringkasan, kelola buku (tambah buku fisik / e-book, ubah, hapus, cari, filter jenis),
   kelola anggota (daftar, ubah, hapus), riwayat akses e-book, riwayat peminjaman.
 - **Masuk sebagai Anggota** (pakai ID anggota dan password `pbos3`): katalog buku, pinjam & kembalikan buku fisik,
