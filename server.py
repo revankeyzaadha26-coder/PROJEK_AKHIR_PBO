@@ -146,6 +146,13 @@ class Perpustakaan:
             if a is None:
                 raise ValueError("ID atau password anggota salah.")
             return {"anggota": {"id": a.id_anggota, "nama": a.nama}}, f"Selamat datang, {a.nama}."
+        if nama == "ganti-sandi":
+            if g("sandi_baru") != g("konfirmasi"):
+                raise ValueError("Konfirmasi password baru tidak sama.")
+            pengguna = self.petugas if g("peran") == "petugas" else self.daftar_anggota.cari(g("id").strip())
+            if pengguna is None:
+                raise ValueError("Pengguna tidak ditemukan.")
+            return self.jalankan(pengguna.ganti_kata_sandi, g("sandi_lama"), g("sandi_baru"))
         # --- Petugas: buku ---
         if nama == "tambah-buku":
             if g("jenis") == "ebook":

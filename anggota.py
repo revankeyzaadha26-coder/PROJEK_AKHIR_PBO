@@ -1,4 +1,4 @@
-from validasi import wajib_isi, KATA_SANDI_DEFAULT
+from validasi import wajib_isi, sandi_baru_valid, KATA_SANDI_DEFAULT
 from kontrak import DapatDiakses
 from utilitas import format_tanggal
 
@@ -28,6 +28,17 @@ class Anggota:
         return (isinstance(id_anggota, str) and isinstance(kata_sandi, str)
                 and id_anggota.strip().casefold() == self.__id_anggota.casefold()
                 and kata_sandi.strip().casefold() == self.__kata_sandi.casefold())
+
+    def ganti_kata_sandi(self, sandi_lama: str, sandi_baru: str):
+        """Mengganti password. Gagal (ValueError) bila password lama salah,
+        password baru tidak valid, atau sama dengan password lama."""
+        if not isinstance(sandi_lama, str) or sandi_lama.strip().casefold() != self.__kata_sandi.casefold():
+            raise ValueError("Password lama salah.")
+        baru = sandi_baru_valid(sandi_baru)
+        if baru.casefold() == self.__kata_sandi.casefold():
+            raise ValueError("Password baru tidak boleh sama dengan password lama.")
+        self.__kata_sandi = baru
+        print("Password berhasil diubah.")
 
     def pinjam_buku(self, buku, layanan):
         transaksi = layanan.pinjam(self, buku)

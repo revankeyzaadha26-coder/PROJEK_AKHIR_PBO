@@ -67,5 +67,32 @@ class TestLogin(unittest.TestCase):
         self.assertFalse(hasattr(a, "__kata_sandi"))
 
 
+class TestGantiPassword(unittest.TestCase):
+    def test_T26_ganti_password_petugas_berhasil(self):
+        p = Petugas("Budi", "P001")
+        p.ganti_kata_sandi("pbos3", "rahasia9")
+        self.assertFalse(p.cek_login("P001", "pbos3"))
+        self.assertTrue(p.cek_login("P001", "RAHASIA9"))
+
+    def test_T27_ganti_password_anggota_berhasil(self):
+        a = Anggota("Afza", "F1")
+        a.ganti_kata_sandi("PBOS3", "baru123")
+        self.assertFalse(a.cek_login("F1", "pbos3"))
+        self.assertTrue(a.cek_login("F1", "baru123"))
+
+    def test_T28_password_lama_salah_ditolak(self):
+        a = Anggota("Afza", "F1")
+        with self.assertRaises(ValueError):
+            a.ganti_kata_sandi("salah", "baru123")
+        self.assertTrue(a.cek_login("F1", "pbos3"))  # tidak berubah
+
+    def test_T29_password_baru_tidak_valid_ditolak(self):
+        p = Petugas("Budi", "P001")
+        for baru in ("", "   ", "abc", "PBOS3"):  # kosong, spasi, <4 karakter, sama dengan lama
+            with self.assertRaises(ValueError):
+                p.ganti_kata_sandi("pbos3", baru)
+        self.assertTrue(p.cek_login("P001", "pbos3"))
+
+
 if __name__ == "__main__":
     unittest.main()

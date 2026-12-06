@@ -65,7 +65,7 @@ function modalForm({ judul, field, tombol, aksi, data = {}, sukses }) {
       ${field.map((f) => `
         <div class="form-baris">
           <label for="f-${f.nama}">${esc(f.label)}</label>
-          <input id="f-${f.nama}" name="${f.nama}" value="${esc(f.nilai || "")}" ${f.readonly ? "readonly" : ""} placeholder="${esc(f.placeholder || "")}">
+          <input id="f-${f.nama}" name="${f.nama}" type="${f.tipe || "text"}" value="${esc(f.nilai || "")}" ${f.readonly ? "readonly" : ""} placeholder="${esc(f.placeholder || "")}">
           ${f.petunjuk ? `<div class="petunjuk">${esc(f.petunjuk)}</div>` : ""}
         </div>`).join("")}
       <div class="modal-aksi">
@@ -540,6 +540,18 @@ $("#form-masuk-petugas").addEventListener("submit", async (e) => {
   masuk({ peran: "petugas" });
 });
 $("#btn-keluar").addEventListener("click", keluar);
+$("#btn-ganti-sandi").addEventListener("click", () => {
+  if (!app.sesi) return;
+  modalForm({
+    judul: "Ganti password", tombol: "Simpan password", aksi: "ganti-sandi",
+    data: { peran: app.sesi.peran, id: app.sesi.id || "" },
+    field: [
+      { nama: "sandi_lama", label: "Password lama", tipe: "password" },
+      { nama: "sandi_baru", label: "Password baru", tipe: "password", petunjuk: "Minimal 4 karakter." },
+      { nama: "konfirmasi", label: "Ulangi password baru", tipe: "password" },
+    ],
+  });
+});
 $("#btn-kembali").addEventListener("click", kembali);
 $("#form-masuk-anggota").addEventListener("submit", async (e) => {
   e.preventDefault();

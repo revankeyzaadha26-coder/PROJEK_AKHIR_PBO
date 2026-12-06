@@ -7,7 +7,7 @@ Proyek Kelompok 5, mata kuliah Pemrograman Berorientasi Objek (ISP132), Universi
 ```
 python server.py                   # menjalankan UI (tampilan) di browser
 python main.py                     # menjalankan program versi konsol (menu Petugas / Anggota)
-python -m unittest discover -v     # menjalankan 25 unit test
+python -m unittest discover -v     # menjalankan 29 unit test
 ```
 Diuji dengan Python 3.12. Tidak ada library tambahan.
 
@@ -58,4 +58,6 @@ sama persis dengan di konsol. Data disimpan di memori, sehingga kembali ke data 
 - ID anggota `F1E125002`, `F1E125010`
 - Password untuk semua petugas dan anggota: `pbos3`
 - ID dan password tidak membedakan huruf besar/kecil (`p001` / `PBOS3` juga bisa)
+- Ganti password: tombol **Ganti password** di pojok kiri bawah UI (password lama, baru minimal 4 karakter,
+  dan konfirmasi). Password baru hanya tersimpan di memori, jadi kembali ke `pbos3` saat server dijalankan ulang.
   (anggota baru yang didaftarkan petugas juga memakai password ini)
