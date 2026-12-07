@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.4; ranksep=0.35;
+  node [fontname="Helvetica", fontsize=12, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=11];
+  mulai [shape=ellipse, label="Mulai"];
+  in [shape=parallelogram, label="Anggota memilih buku"];
+  d1 [shape=diamond, label="Dapat dipinjam?\n(buku fisik)"];
+  t1 [shape=parallelogram, label="Tolak: e-book tidak dipinjam"];
+  d2 [shape=diamond, label="Buku tersedia?"];
+  t2 [shape=parallelogram, label="Tolak: buku sedang dipinjam"];
+  p1 [shape=box, style="rounded,filled", label="Ubah status buku: Dipinjam"];
+  p2 [shape=box, style="rounded,filled", label="Simpan transaksi (anggota, buku,\ntanggal pinjam) ke repositori"];
+  selesai [shape=ellipse, label="Selesai"];
+  mulai -> in -> d1;
+  d1 -> t1 [label="Tidak"]; d1 -> d2 [label="Ya"];
+  d2 -> t2 [label="Tidak"]; d2 -> p1 [label="Ya"];
+  p1 -> p2 -> selesai; t1 -> selesai; t2 -> selesai;
+}

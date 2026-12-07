@@ -1,0 +1,17 @@
+{
+  "versi": 1,
+  "anggota": [
+    {
+      "nama": "Afza Qurratu Nazifa",
+      "id_anggota": "F1E125002",
+      "salt": "d241778b73f97d9276cbb077703e98ac",
+      "hash_sandi": "440642884b6fba90126a4ad6d3aae08934a64ff8f5559947bf14788fde1d69a5"
+    },
+    {
+      "nama": "Lintang Retno Putri",
+      "id_anggota": "F1E125010",
+      "salt": "1d491785764026407b286ef8c803caa6",
+      "hash_sandi": "d1a4f07f403c0d1ffd494b4001e2ac6cea81d1665fb7f5680afc0d8eede75dd0"
+    }
+  ]
+}

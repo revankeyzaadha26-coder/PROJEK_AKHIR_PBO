@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Peminjaman Buku Perpustakaan</title>
+  <link rel="icon" href="/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ================= LAYAR MASUK ================= -->
+  <section id="layar-masuk" class="layar">
+    <div class="masuk-wrap">
+      <header class="masuk-kepala">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H8z"/><path d="M40 10H28a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h14z"/></svg>
+        </div>
+        <p class="eyebrow">Perpustakaan · Kelompok 5 · ISP132</p>
+        <h1>Sistem Peminjaman Buku</h1>
+        <p class="sub">Kelola buku fisik, e-book, anggota, dan peminjaman. Pilih peran untuk masuk.</p>
+      </header>
+
+      <div class="peran-grid">
+        <article class="kartu-peran">
+          <div class="peran-ikon">P</div>
+          <h2>Petugas</h2>
+          <p>Tambah, ubah, hapus buku dan anggota, serta pantau riwayat peminjaman dan akses e-book.</p>
+          <form id="form-masuk-petugas" autocomplete="off">
+            <div class="form-baris">
+              <label for="input-id-petugas">ID petugas</label>
+              <input id="input-id-petugas" placeholder="Masukkan ID" required>
+            </div>
+            <div class="form-baris">
+              <label for="input-sandi-petugas">Password</label>
+              <input id="input-sandi-petugas" type="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="tombol utama lebar" type="submit">Masuk</button>
+          </form>
+        </article>
+
+        <article class="kartu-peran">
+          <div class="peran-ikon alt">A</div>
+          <h2>Anggota</h2>
+          <p>Lihat katalog, pinjam dan kembalikan buku fisik, serta baca e-book.</p>
+          <form id="form-masuk-anggota" autocomplete="off">
+            <div class="form-baris">
+              <label for="input-id-anggota">ID anggota</label>
+              <input id="input-id-anggota" placeholder="Masukkan ID" required>
+            </div>
+            <div class="form-baris">
+              <label for="input-sandi-anggota">Password</label>
+              <input id="input-sandi-anggota" type="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="tombol utama lebar" type="submit">Masuk</button>
+          </form>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APLIKASI ================= -->
+  <section id="layar-aplikasi" class="layar" hidden>
+    <aside class="samping">
+      <div class="merek">
+        <div class="logo kecil-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 10h12a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H8z"/><path d="M40 10H28a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h14z"/></svg>
+        </div>
+        <div>
+          <strong>Perpustakaan</strong>
+          <span>Peminjaman Buku</span>
+        </div>
+      </div>
+      <nav id="menu" class="menu"></nav>
+      <button class="tombol hantu kecil lebar tombol-sandi" id="btn-ganti-sandi" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>
+        Ganti password
+      </button>
+      <div class="pengguna">
+        <div class="avatar" id="avatar">–</div>
+        <div class="pengguna-teks">
+          <strong id="nama-pengguna">–</strong>
+          <span id="peran-pengguna">–</span>
+        </div>
+        <button class="tombol hantu kecil" id="btn-keluar" title="Kembali ke menu utama">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="utama-isi">
+      <header class="kepala-halaman">
+        <div>
+          <button class="tombol-kembali" id="btn-kembali" type="button" aria-label="Kembali" title="Kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <p class="eyebrow" id="eyebrow-halaman">–</p>
+          <h1 id="judul-halaman">–</h1>
+        </div>
+        <div class="aksi-kepala" id="aksi-kepala"></div>
+      </header>
+      <div id="isi-halaman"></div>
+    </main>
+  </section>
+
+  <!-- ================= MODAL ================= -->
+  <div class="modal-latar" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+      <header>
+        <h3 id="modal-judul">–</h3>
+        <button class="tutup" id="modal-tutup" aria-label="Tutup">×</button>
+      </header>
+      <div id="modal-isi"></div>
+    </div>
+  </div>
+
+  <div class="toast-wadah" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

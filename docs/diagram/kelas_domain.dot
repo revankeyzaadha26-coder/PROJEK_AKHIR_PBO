@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.55; fontname="Helvetica";
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#F7F7F7"];
+  edge [fontname="Helvetica", fontsize=9];
+  Buku [label="{\<\<abstract\>\>\nBuku|- judul\l- penulis\l- isbn\l|+ jenis \{abstract\}\l+ tersedia() \{abstract\}\l}"];
+  DapatDipinjam [label="{\<\<interface\>\>\nDapatDipinjam|+ pinjam()\l+ kembalikan()\l}", fillcolor="#E8F0FE"];
+  DapatDiakses [label="{\<\<interface\>\>\nDapatDiakses|+ log_akses\l|+ akses(anggota, tanggal)\l}", fillcolor="#E8F0FE"];
+  BukuFisik [label="{BukuFisik|- status\l|+ tersedia()\l+ pinjam()\l+ kembalikan()\l}"];
+  EBook [label="{EBook|- file_pdf\l- log_akses\l|+ tersedia()\l+ akses(anggota, tanggal)\l}"];
+  Katalog [label="{Katalog|- daftar\l|+ tambah(buku)\l+ cari(isbn)\l+ hapus(isbn)\l+ tampilkan()\l+ tampilkan_log_akses()\l}"];
+  DaftarAnggota [label="{DaftarAnggota|- daftar\l|+ tambah(anggota)\l+ cari(id)\l+ cari_login(id, kata_sandi)\l+ hapus(id)\l}"];
+  Anggota [label="{Anggota|- id_anggota\l- nama\l- kata_sandi\l|+ cek_login(id_anggota, kata_sandi)\l+ ganti_kata_sandi(lama, baru)\l+ pinjam_buku(buku, layanan)\l+ kembalikan_buku(buku, layanan)\l+ akses_ebook(buku)\l}"];
+  Petugas [label="{Petugas|- id_petugas\l- nama\l- kata_sandi\l|+ cek_login(id_petugas, kata_sandi)\l+ ganti_kata_sandi(lama, baru)\l+ kelola/ubah/hapus_buku()\l+ kelola/ubah/hapus_anggota()\l}"];
+  {rank=same; Petugas}
+  {rank=same; Katalog; DaftarAnggota}
+  {rank=same; Buku; Anggota}
+  {rank=same; BukuFisik; EBook}
+  {rank=same; DapatDipinjam; DapatDiakses}
+  Petugas -> Katalog [arrowhead=vee, label="mengelola"];
+  Petugas -> DaftarAnggota [arrowhead=vee, label="mengelola"];
+  Katalog -> Buku [arrowhead=odiamond, label="0..*"];
+  DaftarAnggota -> Anggota [arrowhead=odiamond, label="0..*"];
+  BukuFisik -> Buku [arrowhead=empty];
+  EBook -> Buku [arrowhead=empty];
+  BukuFisik -> DapatDipinjam [arrowhead=empty, style=dashed];
+  EBook -> DapatDiakses [arrowhead=empty, style=dashed];
+  Anggota -> DapatDiakses [arrowhead=vee, style=dashed, label="mengakses"];
+}
