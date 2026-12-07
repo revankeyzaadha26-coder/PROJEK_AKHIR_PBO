@@ -51,6 +51,7 @@ sama persis dengan di konsol. Riwayat transaksi peminjaman disimpan ke `data/pem
 | validasi.py, utilitas.py | Validasi input, password bawaan (`KATA_SANDI_DEFAULT`), dan format tanggal |
 | tests/ | Unit test |
 | docs/diagram/ | Class diagram dan flowchart (.dot dan .png) |
+| Data/
 
 ## Data awal untuk demo
 - ISBN `978-602-000-1` (buku fisik), `978-602-000-2` (e-book)
